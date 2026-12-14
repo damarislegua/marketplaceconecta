@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Marketplace Conecta - Panel de vendedores para gestionar productos, inventario, pedidos y ventas.">
+    <title>Marketplace Conecta | Espacio de Vendedores</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="vendedores">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Barra superior compartida y barra de accesibilidad sincronizada -->
+    <header class="site-header">
+        <div class="accessibility-bar" role="region" aria-label="Controles de accesibilidad">
+            <div class="container accessibility-bar__inner">
+                <span class="accessibility-bar__label">Accesibilidad rápida:</span>
+                <div class="accessibility-bar__controls">
+                    <div class="btn-group" role="group" aria-label="Ajustar tamaño de letra">
+                        <button type="button" class="btn-a11y" id="btn-font-decrease"
+                            aria-label="Reducir tamaño de letra">A−</button>
+                        <button type="button" class="btn-a11y" data-font-size="normal"
+                            aria-pressed="true">Normal</button>
+                        <button type="button" class="btn-a11y" id="btn-font-increase"
+                            aria-label="Aumentar tamaño de letra">A+</button>
+                        <button type="button" class="btn-a11y" data-font-size="xlarge" aria-pressed="false">Muy
+                            grande</button>
+                    </div>
+                    <button type="button" class="btn-a11y btn-a11y--contrast" id="toggle-contrast" aria-pressed="false">
+                        Alto contraste
+                    </button>
+                    <button type="button" class="btn-a11y btn-a11y--speech" id="toggle-read-aloud" aria-pressed="false">
+                        🔊 Leer en voz alta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container site-header__main">
+            <a href="index.html" class="brand-logo" aria-label="Marketplace Conecta - Inicio">
+                <span class="brand-logo__icon" aria-hidden="true">MC</span>
+                <span class="brand-logo__text">Marketplace <strong>Conecta</strong></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="main-nav__list">
+                    <li><a href="index.html" class="main-nav__link">Compra rápida</a></li>
+                    <li><a href="accesible.html" class="main-nav__link">Compra accesible</a></li>
+                    <li><a href="vendedores.html" class="main-nav__link" aria-current="page">Vender</a></li>
+                    <li><a href="#perfil-panel" class="main-nav__link" id="nav-profile-btn" aria-expanded="false"
+                            aria-controls="perfil-panel">Mi perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Panel desplegable de Mi Perfil sincronizado -->
+        <div id="perfil-panel" class="profile-drawer" hidden>
+            <div class="container profile-drawer__inner">
+                <div class="profile-drawer__info">
+                    <h2 class="profile-drawer__title">Tienda Verificada: Emprendimiento Conecta</h2>
+                    <p class="profile-drawer__meta">Moneda: <strong>Soles peruanos (S/)</strong> · Los cambios en
+                        catálogo se reflejan en <em>Compra rápida</em> y <em>Compra accesible</em>.</p>
+                </div>
+                <div class="profile-drawer__actions">
+                    <span class="badge badge--neutral" id="profile-stats">Favoritos: 0 | Pedidos: 1</span>
+                    <button type="button" class="btn btn--outline-light btn--sm" id="btn-reset-request">Restablecer
+                        datos locales</button>
+                    <div id="reset-confirm-box" class="confirm-inline" hidden>
+                        <span>¿Borrar productos creados, pedidos y ajustes locales?</span>
+                        <button type="button" class="btn btn--danger btn--sm" id="btn-reset-confirm">Sí, borrar
+                            todo</button>
+                        <button type="button" class="btn btn--outline-light btn--sm"
+                            id="btn-reset-cancel">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container main-layout seller-layout">
+        <!-- Banner de estado en vivo -->
+        <div id="live-status" class="live-banner" role="status" aria-live="polite"></div>
+
+        <!-- 1. Saludo y Panel de Resumen (KPIs) -->
+        <section class="seller-hero card-surface" aria-labelledby="seller-hero-heading">
+            <div class="seller-hero__top">
+                <div>
+                    <span class="badge badge--amber">Panel del comerciante</span>
+                    <h1 id="seller-hero-heading" class="seller-hero__title">Bienvenido a tu espacio de ventas</h1>
+                    <p class="seller-hero__subtitle">Administra tu catálogo, existencias, pedidos y devoluciones sin
+                        complicaciones técnicas.</p>
+                </div>
+                <button type="button" class="btn btn--primary btn--lg" id="btn-open-product-form" aria-expanded="false"
+                    aria-controls="seller-product-form-panel">
+                    + Registrar nuevo producto
+                </button>
+            </div>
+
+            <div class="kpi-grid" aria-label="Indicadores principales del negocio">
+                <article class="kpi-card">
+                    <span class="kpi-card__label">Ventas acumuladas</span>
+                    <strong class="kpi-card__value" id="kpi-sales-total">S/ 0.00</strong>
+                    <span class="kpi-card__hint">Incluye órdenes confirmadas</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-card__label">Pedidos pendientes</span>
+                    <strong class="kpi-card__value" id="kpi-pending-orders">0</strong>
+                    <span class="kpi-card__hint">Por preparar o despachar</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-card__label">Productos publicados</span>
+                    <strong class="kpi-card__value" id="kpi-published-count">0</strong>
+                    <span class="kpi-card__hint">Visibles en el marketplace</span>
+                </article>
+                <article class="kpi-card">
+                    <span class="kpi-card__label">Inventario disponible</span>
+                    <strong class="kpi-card__value" id="kpi-stock-total">0 u.</strong>
+                    <span class="kpi-card__hint">Unidades totales en almacén</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Formulario desplegable: Registrar o Editar producto -->
+        <section id="seller-product-form-panel" class="card-surface seller-form-panel"
+            aria-labelledby="seller-form-title" hidden>
+            <div class="section-header">
+                <div>
+                    <h2 id="seller-form-title" class="section-title">Registrar nuevo producto</h2>
+                    <p class="section-subtitle">Completa los datos básicos. Al guardar, el producto se sincronizará con
+                        el catálogo general.</p>
+                </div>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-cancel-product-form">Cerrar
+                    formulario</button>
+            </div>
+
+            <form id="seller-product-form" class="seller-form" novalidate>
+                <input type="hidden" id="seller-edit-id" value="">
+
+                <div class="seller-form__grid">
+                    <div class="form-group">
+                        <label for="seller-prod-name" class="form-label">Nombre del producto</label>
+                        <input type="text" id="seller-prod-name" class="form-control" required
+                            placeholder="Ej. Lámpara LED de escritorio">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-prod-category" class="form-label">Categoría</label>
+                        <select id="seller-prod-category" class="form-control">
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="oficina">Oficina</option>
+                            <option value="audio">Audio</option>
+                            <option value="hogar">Café y Hogar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-prod-price" class="form-label">Precio unitario (S/)</label>
+                        <input type="number" id="seller-prod-price" class="form-control" min="5" max="50000" step="1"
+                            required placeholder="Ej. 180">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-prod-stock" class="form-label">Cantidad disponible (unidades)</label>
+                        <input type="number" id="seller-prod-stock" class="form-control" min="0" max="5000" step="1"
+                            required placeholder="Ej. 15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-prod-status" class="form-label">Estado de publicación</label>
+                        <select id="seller-prod-status" class="form-control">
+                            <option value="Publicado">Publicado</option>
+                            <option value="Pausado">Pausado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seller-prod-icon" class="form-label">Imagen / Vista previa</label>
+                        <select id="seller-prod-icon" class="form-control">
+                            <option value="laptop">Equipo / Computadora</option>
+                            <option value="headphones">Audio / Audífonos</option>
+                            <option value="chair">Mobiliario / Silla</option>
+                            <option value="coffee">Hogar / Cafetera</option>
+                            <option value="monitor">Pantalla / Monitor</option>
+                            <option value="keyboard">Accesorio / Teclado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="seller-prod-desc" class="form-label">Descripción breve y beneficios</label>
+                    <textarea id="seller-prod-desc" class="form-control" rows="2" required
+                        placeholder="Ej. Luz regulable, bajo consumo, garantía de 12 meses."></textarea>
+                </div>
+
+                <p id="seller-form-error" class="validation-msg" role="alert" hidden></p>
+
+                <div class="seller-form__actions">
+                    <button type="submit" class="btn btn--primary btn--lg" id="btn-save-product">Guardar
+                        producto</button>
+                    <button type="button" class="btn btn--ghost btn--lg" id="btn-clear-product-form">Limpiar
+                        campos</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. Sección "Mis productos" (Tabla adaptable -> tarjetas en móvil) -->
+        <section class="card-surface" aria-labelledby="my-products-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="my-products-heading" class="section-title">Mis productos</h2>
+                    <p class="section-subtitle">Edita información, ajusta existencias rápidamente o retira productos del
+                        catálogo.</p>
+                </div>
+                <div class="form-group">
+                    <label for="seller-filter-status" class="form-label">Filtrar por estado</label>
+                    <select id="seller-filter-status" class="form-control">
+                        <option value="todos">Todos los estados</option>
+                        <option value="Publicado">Publicado</option>
+                        <option value="Pausado">Pausado</option>
+                        <option value="Retirado">Retirado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="seller-products-container" class="responsive-table-cards">
+                <!-- Renderizado dinámico desde js/app.js -->
+            </div>
+        </section>
+
+        <!-- 3. Recomendaciones de inventario con IA simulada (Aceptar, Modificar, Descartar) -->
+        <section class="card-surface ai-section" aria-labelledby="seller-ai-heading">
+            <div class="section-header">
+                <div>
+                    <span class="ai-badge">Sugerido por IA · Análisis local de inventario</span>
+                    <h2 id="seller-ai-heading" class="section-title">Alertas de reposición y recomendaciones</h2>
+                    <p class="section-subtitle">La IA detecta productos con pocas unidades y propone cuándo reponer.
+                        Nunca modifica tu stock sin tu autorización.</p>
+                </div>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-seller-restore-ai" hidden>Restaurar
+                    descartadas</button>
+            </div>
+
+            <div id="seller-ai-list" class="ai-grid">
+                <!-- Renderizado dinámico desde js/app.js -->
+            </div>
+        </section>
+
+        <!-- 4. Pedidos recibidos + Ventas y gráficos sencillos -->
+        <div class="seller-two-col">
+            <section class="card-surface" aria-labelledby="received-orders-heading">
+                <div class="section-header">
+                    <div>
+                        <h2 id="received-orders-heading" class="section-title">Pedidos recibidos</h2>
+                        <p class="section-subtitle">Actualiza el estado de preparación y despacho para informar al
+                            comprador.</p>
+                    </div>
+                </div>
+                <div id="seller-orders-container" class="responsive-table-cards">
+                    <!-- Renderizado dinámico desde js/app.js -->
+                </div>
+            </section>
+
+            <section class="card-surface" aria-labelledby="sales-chart-heading">
+                <div class="section-header">
+                    <div>
+                        <h2 id="sales-chart-heading" class="section-title">Resumen de ventas y resultados</h2>
+                        <p class="section-subtitle">Comparativa visual simple por categoría (simulación local).</p>
+                    </div>
+                </div>
+                <div id="seller-sales-chart" class="sales-chart" role="img"
+                    aria-label="Gráfico de barras de ventas estimadas por categoría">
+                    <!-- Renderizado dinámico desde js/app.js -->
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. Atención al cliente (solicitudes y devoluciones) + Orientación para nuevos vendedores -->
+        <div class="seller-two-col">
+            <section class="card-surface" aria-labelledby="seller-support-heading">
+                <div class="section-header">
+                    <div>
+                        <h2 id="seller-support-heading" class="section-title">Atención al cliente y devoluciones</h2>
+                        <p class="section-subtitle">Consulta solicitudes de compradores y registra respuestas claras.
+                        </p>
+                    </div>
+                </div>
+                <div id="seller-tickets-list" class="tickets-list">
+                    <!-- Renderizado dinámico desde js/app.js -->
+                </div>
+            </section>
+
+            <section class="card-surface" aria-labelledby="onboarding-heading">
+                <div class="section-header">
+                    <div>
+                        <span class="badge badge--navy">Guía rápida</span>
+                        <h2 id="onboarding-heading" class="section-title">Orientación para nuevos vendedores</h2>
+                        <p class="section-subtitle">Pasos básicos para comenzar a comercializar con confianza en
+                            Marketplace Conecta.</p>
+                    </div>
+                </div>
+                <ol class="simple-steps-list">
+                    <li><strong>Publica con claridad:</strong> Usa títulos directos, precio en soles y una descripción
+                        breve de su utilidad real.</li>
+                    <li><strong>Mantén el stock al día:</strong> Revisa las alertas de reposición para evitar
+                        cancelaciones o demoras.</li>
+                    <li><strong>Responde a tiempo:</strong> Cambia el estado de los pedidos recibidos a
+                        <em>Preparando</em> o <em>Enviado</em>.</li>
+                    <li><strong>Resuelve devoluciones con empatía:</strong> Coordina cambios en menos de 24 horas para
+                        mantener buena reputación.</li>
+                </ol>
+            </section>
+        </div>
+
+        <!-- Continuidad entre pantallas -->
+        <nav class="flow-continuity card-surface" aria-label="Explorar otras vistas de Marketplace Conecta">
+            <h2 class="flow-continuity__title">Revisar cómo ven tu tienda los compradores</h2>
+            <p class="flow-continuity__text">Verifica tus productos publicados y precios en las vistas de clientes:</p>
+            <div class="flow-continuity__row">
+                <a href="index.html" class="btn btn--ghost btn--lg">&larr; Ver Compra rápida</a>
+                <a href="accesible.html" class="btn btn--secondary btn--lg">Ver Compra accesible &rarr;</a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p><strong>Marketplace Conecta</strong> · Espacio de ventas para emprendedores y pequeños comerciantes.</p>
+            <p class="site-footer__note">Nota de transparencia: Las métricas, gráficos y alertas de reposición IA son
+                simulaciones locales guardadas en este navegador sin conexión externa.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

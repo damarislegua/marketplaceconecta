@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Marketplace Conecta - Experiencia de compra guiada, sencilla y accesible paso a paso.">
+    <title>Marketplace Conecta | Compra Accesible y Guiada</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="accesible">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Barra superior compartida y barra de accesibilidad ampliada (A−, A+, Alto contraste, Leer en voz alta) -->
+    <header class="site-header">
+        <div class="accessibility-bar" role="region" aria-label="Controles de accesibilidad">
+            <div class="container accessibility-bar__inner">
+                <span class="accessibility-bar__label">Ayudas visuales y de lectura:</span>
+                <div class="accessibility-bar__controls">
+                    <div class="btn-group" role="group" aria-label="Ajustar tamaño de letra">
+                        <button type="button" class="btn-a11y" id="btn-font-decrease"
+                            aria-label="Reducir tamaño de letra">A−</button>
+                        <button type="button" class="btn-a11y" data-font-size="normal"
+                            aria-pressed="true">Normal</button>
+                        <button type="button" class="btn-a11y" id="btn-font-increase"
+                            aria-label="Aumentar tamaño de letra">A+</button>
+                        <button type="button" class="btn-a11y" data-font-size="xlarge" aria-pressed="false">Muy
+                            grande</button>
+                    </div>
+                    <button type="button" class="btn-a11y btn-a11y--contrast" id="toggle-contrast" aria-pressed="false">
+                        Alto contraste
+                    </button>
+                    <button type="button" class="btn-a11y btn-a11y--speech" id="toggle-read-aloud" aria-pressed="false">
+                        🔊 Leer en voz alta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container site-header__main">
+            <a href="index.html" class="brand-logo" aria-label="Marketplace Conecta - Inicio">
+                <span class="brand-logo__icon" aria-hidden="true">MC</span>
+                <span class="brand-logo__text">Marketplace <strong>Conecta</strong></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="main-nav__list">
+                    <li><a href="index.html" class="main-nav__link">Compra rápida</a></li>
+                    <li><a href="accesible.html" class="main-nav__link" aria-current="page">Compra accesible</a></li>
+                    <li><a href="vendedores.html" class="main-nav__link">Vender</a></li>
+                    <li><a href="#perfil-panel" class="main-nav__link" id="nav-profile-btn" aria-expanded="false"
+                            aria-controls="perfil-panel">Mi perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Panel desplegable de Mi Perfil sincronizado -->
+        <div id="perfil-panel" class="profile-drawer" hidden>
+            <div class="container profile-drawer__inner">
+                <div class="profile-drawer__info">
+                    <h2 class="profile-drawer__title">Mi Perfil: Modo Compra Guiada</h2>
+                    <p class="profile-drawer__meta">Moneda: <strong>Soles peruanos (S/)</strong> · Protección de compra
+                        activa · Tus preferencias de letra y contraste se guardan automáticamente.</p>
+                </div>
+                <div class="profile-drawer__actions">
+                    <span class="badge badge--neutral" id="profile-stats">Favoritos: 0 | Pedidos: 1</span>
+                    <button type="button" class="btn btn--outline-light btn--sm" id="btn-reset-request">Restablecer
+                        datos locales</button>
+                    <div id="reset-confirm-box" class="confirm-inline" hidden>
+                        <span>¿Seguro que deseas borrar tus pedidos y carrito guardados?</span>
+                        <button type="button" class="btn btn--danger btn--sm" id="btn-reset-confirm">Sí, borrar
+                            todo</button>
+                        <button type="button" class="btn btn--outline-light btn--sm"
+                            id="btn-reset-cancel">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container main-layout guided-layout">
+        <!-- Banner de estado en vivo -->
+        <div id="live-status" class="live-banner" role="status" aria-live="polite"></div>
+
+        <!-- 1. Saludo grande y 3 botones principales de acceso rápido -->
+        <section class="guided-hero card-surface" aria-labelledby="guided-hero-heading">
+            <div class="guided-hero__top">
+                <div>
+                    <span class="badge badge--amber">Experiencia sencilla y acompañada</span>
+                    <h1 id="guided-hero-heading" class="guided-hero__title">Compra con tranquilidad y a tu propio ritmo
+                    </h1>
+                    <p class="guided-hero__subtitle">Aquí cada paso está explicado con palabras claras. Nada se compra
+                        sin tu confirmación final.</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--lg"
+                    data-speak-target="#guided-hero-heading, .guided-hero__subtitle">
+                    🔊 Escuchar bienvenida
+                </button>
+            </div>
+
+            <div class="quick-hub-grid" role="navigation" aria-label="Accesos directos principales">
+                <a href="#seccion-comprar" class="quick-hub-btn quick-hub-btn--primary">
+                    <span class="quick-hub-btn__icon" aria-hidden="true">🛍️</span>
+                    <span class="quick-hub-btn__label">Comprar productos</span>
+                    <span class="quick-hub-btn__desc">Ver catálogo con letras grandes y precios claros</span>
+                </a>
+                <a href="#seccion-pedidos" class="quick-hub-btn">
+                    <span class="quick-hub-btn__icon" aria-hidden="true">📦</span>
+                    <span class="quick-hub-btn__label">Mis pedidos</span>
+                    <span class="quick-hub-btn__desc">Revisar cuándo llega tu compra a casa</span>
+                </a>
+                <a href="#seccion-devoluciones" class="quick-hub-btn">
+                    <span class="quick-hub-btn__icon" aria-hidden="true">🔄</span>
+                    <span class="quick-hub-btn__label">Devoluciones</span>
+                    <span class="quick-hub-btn__desc">Cambiar o devolver un producto paso a paso</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Buscador sencillo con escritura o búsqueda por voz simulada -->
+        <section class="guided-search card-surface" aria-labelledby="guided-search-heading">
+            <h2 id="guided-search-heading" class="section-title">¿Qué te gustaría encontrar hoy?</h2>
+            <p class="section-subtitle">Puedes escribir el nombre del producto o presionar el botón de micrófono para
+                dictarlo.</p>
+
+            <form id="guided-search-form" class="guided-search__form" novalidate>
+                <div class="form-group form-group--grow">
+                    <label for="guided-search-input" class="form-label form-label--lg">Nombre del producto o
+                        necesidad</label>
+                    <input type="text" id="guided-search-input" class="form-control form-control--lg"
+                        placeholder="Ejemplo: Cafetera, audífonos, silla cómoda..." autocomplete="off">
+                </div>
+
+                <div class="guided-search__buttons">
+                    <button type="button" class="btn btn--secondary btn--lg" id="btn-voice-sim">
+                        🎤 Hablar para buscar
+                    </button>
+                    <button type="submit" class="btn btn--primary btn--lg">
+                        🔍 Buscar ahora
+                    </button>
+                    <button type="button" class="btn btn--ghost btn--lg" id="btn-guided-clear">
+                        Mostrar todos
+                    </button>
+                </div>
+            </form>
+
+            <!-- Confirmación obligatoria antes de ejecutar búsqueda por voz simulada -->
+            <div id="voice-confirm-panel" class="voice-confirm-box" role="region" aria-live="polite" hidden>
+                <p class="voice-confirm-box__text" id="voice-understood-msg">
+                    Entendimos: <strong>""</strong>. Puedes corregirlo en el cuadro de arriba antes de buscar.
+                </p>
+                <div class="voice-confirm-box__actions">
+                    <button type="button" class="btn btn--primary btn--lg" id="btn-voice-confirm-search">
+                        ✓ Sí, buscar esto
+                    </button>
+                    <button type="button" class="btn btn--ghost btn--lg" id="btn-voice-edit">
+                        ✏️ Corregir texto
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Sección de productos recomendados con tarjetas grandes -->
+        <section id="seccion-comprar" class="guided-products" aria-labelledby="guided-products-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="guided-products-heading" class="section-title">Productos recomendados y fáciles de usar</h2>
+                    <p class="section-subtitle" id="guided-results-count">Mostrando 6 productos seleccionados</p>
+                </div>
+                <div class="form-group">
+                    <label for="guided-category-filter" class="form-label">Filtrar por tipo de producto</label>
+                    <select id="guided-category-filter" class="form-control form-control--lg">
+                        <option value="todas">Todos los productos</option>
+                        <option value="hogar">Café y Hogar</option>
+                        <option value="oficina">Comodidad y Oficina</option>
+                        <option value="audio">Audio y Llamadas</option>
+                        <option value="tecnologia">Pantallas y Cómputo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="guided-products-grid" class="guided-products-grid">
+                <!-- Renderizado dinámico con tarjetas grandes desde js/app.js -->
+            </div>
+        </section>
+
+        <!-- 4. Asistente de compra paso a paso + Resumen final antes de confirmar -->
+        <section id="seccion-asistente-compra" class="guided-checkout card-surface" aria-labelledby="wizard-heading">
+            <div class="section-header">
+                <div>
+                    <span class="badge badge--navy">Guía paso a paso</span>
+                    <h2 id="wizard-heading" class="section-title">Completa tu compra en 4 pasos claros</h2>
+                    <p class="section-subtitle">Avanza paso a paso. Podrás revisar el costo de envío y el total final
+                        antes de confirmar.</p>
+                </div>
+            </div>
+
+            <!-- Indicador visual de pasos -->
+            <ol class="wizard-stepper" aria-label="Progreso de compra guiada">
+                <li class="wizard-step is-active" data-step-indicator="1">
+                    <span class="wizard-step__num">1</span>
+                    <span class="wizard-step__text">Seleccionar producto</span>
+                </li>
+                <li class="wizard-step" data-step-indicator="2">
+                    <span class="wizard-step__num">2</span>
+                    <span class="wizard-step__text">Revisar pedido</span>
+                </li>
+                <li class="wizard-step" data-step-indicator="3">
+                    <span class="wizard-step__num">3</span>
+                    <span class="wizard-step__text">Confirmar dirección</span>
+                </li>
+                <li class="wizard-step" data-step-indicator="4">
+                    <span class="wizard-step__num">4</span>
+                    <span class="wizard-step__text">Medio de pago y confirmar</span>
+                </li>
+            </ol>
+
+            <div class="wizard-workspace">
+                <div class="wizard-panels">
+                    <!-- Paso 1 -->
+                    <div class="wizard-panel" id="wizard-step-1">
+                        <h3 class="wizard-panel__title">Paso 1: Elige qué producto deseas llevar</h3>
+                        <p class="wizard-panel__help">Si ya elegiste un producto arriba, aparecerá en tu lista. También
+                            puedes seleccionarlo directamente aquí:</p>
+                        <div class="form-group">
+                            <label for="wizard-product-select" class="form-label form-label--lg">Producto
+                                disponible</label>
+                            <select id="wizard-product-select" class="form-control form-control--lg"></select>
+                        </div>
+                        <div class="wizard-panel__nav">
+                            <button type="button" class="btn btn--secondary btn--lg" id="btn-wizard-add-selected">
+                                + Agregar este producto a mi lista
+                            </button>
+                            <button type="button" class="btn btn--primary btn--lg" data-wizard-goto="2">
+                                Continuar al Paso 2: Revisar pedido &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="wizard-panel" id="wizard-step-2" hidden>
+                        <h3 class="wizard-panel__title">Paso 2: Revisa los productos y cantidades</h3>
+                        <p class="wizard-panel__help">Verifica que las cantidades sean correctas. Usa los botones + o −
+                            para ajustar.</p>
+                        <div id="guided-cart-list" class="cart-items">
+                            <!-- Renderizado dinámico -->
+                        </div>
+                        <div class="wizard-panel__nav">
+                            <button type="button" class="btn btn--ghost btn--lg" data-wizard-goto="1">
+                                &larr; Volver al Paso 1
+                            </button>
+                            <button type="button" class="btn btn--primary btn--lg" data-wizard-goto="3">
+                                Continuar al Paso 3: Dirección &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="wizard-panel" id="wizard-step-3" hidden>
+                        <h3 class="wizard-panel__title">Paso 3: Confirma tu dirección y tipo de entrega</h3>
+                        <p class="wizard-panel__help">Escribe con calma la dirección donde deseas recibir tu paquete.
+                        </p>
+                        <div class="form-group">
+                            <label for="guided-address" class="form-label form-label--lg">Dirección exacta de
+                                entrega</label>
+                            <input type="text" id="guided-address" class="form-control form-control--lg"
+                                value="Av. Primavera 2390, Santiago de Surco">
+                        </div>
+                        <div class="form-group">
+                            <label for="guided-shipping" class="form-label form-label--lg">¿Cómo prefieres
+                                recibirlo?</label>
+                            <select id="guided-shipping" class="form-control form-control--lg">
+                                <option value="express">Entrega rápida mañana en casa (S/ 15.00)</option>
+                                <option value="programado">Entrega programada en 2 días (S/ 8.00)</option>
+                                <option value="recojo">Recojo en tienda cercana (Gratis - S/ 0.00)</option>
+                            </select>
+                        </div>
+                        <div class="wizard-panel__nav">
+                            <button type="button" class="btn btn--ghost btn--lg" data-wizard-goto="2">
+                                &larr; Volver al Paso 2
+                            </button>
+                            <button type="button" class="btn btn--primary btn--lg" data-wizard-goto="4">
+                                Continuar al Paso 4: Medio de pago &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="wizard-panel" id="wizard-step-4" hidden>
+                        <h3 class="wizard-panel__title">Paso 4: Elige cómo pagar y confirma</h3>
+                        <p class="wizard-panel__help">Selecciona el medio de pago más cómodo para ti. Nunca guardamos
+                            claves bancarias.</p>
+                        <fieldset class="payment-fieldset">
+                            <legend class="form-label form-label--lg">Opciones de pago seguro</legend>
+                            <label class="payment-option">
+                                <input type="radio" name="guided-payment"
+                                    value="Pago contra entrega (efectivo o tarjeta al recibir)" checked>
+                                <span><strong>Pago contra entrega</strong> — Pagas recién cuando el repartidor llega a
+                                    tu puerta.</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="guided-payment" value="Yape o Plin con código QR">
+                                <span><strong>Yape o Plin</strong> — Pago rápido desde tu celular con confirmación
+                                    inmediata.</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="guided-payment" value="Tarjeta de débito o crédito">
+                                <span><strong>Tarjeta de débito o crédito</strong> — Transacción protegida con
+                                    comprobante.</span>
+                            </label>
+                        </fieldset>
+
+                        <div class="wizard-panel__nav">
+                            <button type="button" class="btn btn--ghost btn--lg" data-wizard-goto="3">
+                                &larr; Volver al Paso 3
+                            </button>
+                            <button type="button" class="btn btn--primary btn--lg" id="btn-guided-confirm-order">
+                                ✓ Confirmar mi compra ahora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen final siempre visible con envío y total -->
+                <aside class="guided-summary-box" aria-labelledby="guided-summary-title">
+                    <h3 id="guided-summary-title" class="guided-summary-box__title">Resumen claro de tu compra</h3>
+                    <p class="guided-summary-box__note">Revisa estos montos antes de confirmar:</p>
+                    <dl class="cart-totals">
+                        <div class="cart-totals__row">
+                            <dt>Productos seleccionados:</dt>
+                            <dd id="guided-summary-count">0 productos</dd>
+                        </div>
+                        <div class="cart-totals__row">
+                            <dt>Costo de productos:</dt>
+                            <dd id="guided-summary-subtotal">S/ 0.00</dd>
+                        </div>
+                        <div class="cart-totals__row">
+                            <dt>Costo de envío:</dt>
+                            <dd id="guided-summary-shipping">S/ 0.00</dd>
+                        </div>
+                        <div class="cart-totals__row cart-totals__row--total">
+                            <dt>Precio total a pagar:</dt>
+                            <dd id="guided-summary-total">S/ 0.00</dd>
+                        </div>
+                    </dl>
+                    <p class="guided-summary-box__address" id="guided-summary-address">
+                        Entrega en: Av. Primavera 2390, Santiago de Surco
+                    </p>
+
+                    <div id="guided-purchase-feedback" class="purchase-feedback" role="status" aria-live="polite"
+                        hidden></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 5. Seguimiento de pedidos con estados comprensibles -->
+        <section id="seccion-pedidos" class="card-surface" aria-labelledby="guided-orders-heading">
+            <div class="section-header">
+                <div>
+                    <h2 id="guided-orders-heading" class="section-title">Seguimiento de mis pedidos</h2>
+                    <p class="section-subtitle">Aquí ves en qué etapa está tu compra y cuándo llegará a tu domicilio.
+                    </p>
+                </div>
+            </div>
+            <div id="guided-orders-list" class="orders-list">
+                <!-- Renderizado dinámico desde js/app.js -->
+            </div>
+        </section>
+
+        <!-- 6. Asistente de IA simulado que explica términos y orienta sin comprar solo -->
+        <section class="card-surface ai-guided-section" aria-labelledby="guided-ai-heading">
+            <div class="section-header">
+                <div>
+                    <span class="ai-badge">Asistente de orientación · Simulación local</span>
+                    <h2 id="guided-ai-heading" class="section-title">¿Tienes dudas sobre alguna palabra o paso?</h2>
+                    <p class="section-subtitle">Elige una pregunta frecuente o escribe una palabra. El asistente te lo
+                        explica con ejemplos sencillos y <strong>nunca realiza compras por ti</strong>.</p>
+                </div>
+            </div>
+
+            <div class="ai-helper-chips" role="group" aria-label="Preguntas frecuentes de ayuda">
+                <button type="button" class="btn btn--ghost btn--lg" data-ai-topic="envio">¿Qué significa "Costo de
+                    envío"?</button>
+                <button type="button" class="btn btn--ghost btn--lg" data-ai-topic="contraentrega">¿Cómo funciona el
+                    "Pago contra entrega"?</button>
+                <button type="button" class="btn btn--ghost btn--lg" data-ai-topic="garantia">¿Qué cubre la "Garantía
+                    oficial"?</button>
+                <button type="button" class="btn btn--ghost btn--lg" data-ai-topic="seguridad">¿Es seguro comprar
+                    aquí?</button>
+            </div>
+
+            <div id="guided-ai-answer" class="ai-answer-box" role="region" aria-live="polite">
+                <h3 class="ai-answer-box__title">Orientación del asistente:</h3>
+                <p id="guided-ai-text">Selecciona cualquiera de los botones de arriba para recibir una explicación clara
+                    y sin tecnicismos.</p>
+                <div class="ai-answer-box__controls">
+                    <button type="button" class="btn btn--secondary btn--sm" id="btn-speak-ai-answer">
+                        🔊 Escuchar esta explicación
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Sección de devoluciones y cambios + Ayuda y soporte + Protección de datos -->
+        <div class="guided-info-grid">
+            <section id="seccion-devoluciones" class="card-surface" aria-labelledby="returns-heading">
+                <h2 id="returns-heading" class="section-title">Devoluciones y cambios sencillos</h2>
+                <p class="section-subtitle">Tienes hasta <strong>15 días calendario</strong> después de recibir tu
+                    producto para pedir un cambio o devolución sin costo adicional.</p>
+                <ol class="simple-steps-list">
+                    <li><strong>Paso 1:</strong> Selecciona el pedido que deseas devolver aquí abajo.</li>
+                    <li><strong>Paso 2:</strong> Guarda el producto en su caja original con sus accesorios.</li>
+                    <li><strong>Paso 3:</strong> Un repartidor autorizado lo recoge en tu domicilio sin costo.</li>
+                </ol>
+
+                <form id="guided-return-form" class="return-form" novalidate>
+                    <div class="form-group">
+                        <label for="return-order-select" class="form-label form-label--lg">Elige tu pedido</label>
+                        <select id="return-order-select" class="form-control form-control--lg"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-reason-select" class="form-label form-label--lg">¿Qué necesitas
+                            hacer?</label>
+                        <select id="return-reason-select" class="form-control form-control--lg">
+                            <option value="Cambio por otro producto igual">Cambiarlo por otro producto igual</option>
+                            <option value="Devolución y reembolso completo">Devolverlo y recibir mi dinero</option>
+                            <option value="Necesito ayuda para instalarlo o usarlo">Necesito ayuda para usarlo antes de
+                                devolverlo</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--secondary btn--lg btn--full">
+                        Solicitar cambio o devolución
+                    </button>
+                </form>
+                <div id="return-feedback" class="purchase-feedback" role="status" aria-live="polite" hidden></div>
+            </section>
+
+            <section class="card-surface support-privacy-card" aria-labelledby="support-heading">
+                <h2 id="support-heading" class="section-title">Ayuda directa y protección de tus datos</h2>
+
+                <div class="support-box">
+                    <h3 class="support-box__title">¿Prefieres hablar con una persona?</h3>
+                    <p>Nuestro equipo de atención amable está disponible de lunes a sábado de 8:00 a.m. a 8:00 p.m.</p>
+                    <div class="support-box__actions">
+                        <button type="button" class="btn btn--primary btn--lg" id="btn-request-callback">
+                            📞 Solicitar llamada de ayuda gratuita
+                        </button>
+                    </div>
+                    <p id="callback-feedback" class="support-callback-msg" role="status" aria-live="polite" hidden></p>
+                </div>
+
+                <hr class="divider">
+
+                <div class="privacy-box" aria-labelledby="privacy-heading">
+                    <h3 id="privacy-heading" class="privacy-box__title">🔒 Uso y protección de tus datos personales</h3>
+                    <ul class="privacy-list">
+                        <li><strong>Solo para tu entrega:</strong> Tu dirección se usa únicamente para llevar tu pedido
+                            a tu puerta.</li>
+                        <li><strong>Sin cargos automáticos:</strong> Ningún botón realiza pagos sin que tú confirmes el
+                            total antes.</li>
+                        <li><strong>Control total en tu navegador:</strong> Tus preferencias de letra grande, alto
+                            contraste y carrito se guardan localmente en este dispositivo y puedes borrarlas cuando
+                            quieras desde <em>Mi perfil</em>.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Continuidad entre pantallas -->
+        <nav class="flow-continuity card-surface" aria-label="Explorar otras vistas de Marketplace Conecta">
+            <h2 class="flow-continuity__title">Cambiar de vista en Marketplace Conecta</h2>
+            <p class="flow-continuity__text">Tus productos en el carrito y tus ajustes de accesibilidad se mantienen
+                activos al cambiar de pantalla:</p>
+            <div class="flow-continuity__row">
+                <a href="index.html" class="btn btn--ghost btn--lg">&larr; Ir a Compra rápida</a>
+                <a href="vendedores.html" class="btn btn--secondary btn--lg">Ir a Panel de vendedores &rarr;</a>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p><strong>Marketplace Conecta</strong> · Compra accesible, clara y guiada para todos.</p>
+            <p class="site-footer__note">Nota de transparencia: Los productos, precios, lectura en voz alta y asistente
+                de orientación funcionan localmente en tu navegador sin enviar información a terceros.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

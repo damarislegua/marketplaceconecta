@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Marketplace Conecta - Compra rápida y comparativa inteligente para profesionales con poco tiempo.">
+    <title>Marketplace Conecta | Compra Rápida</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-page="index">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Barra superior persistente y barra de accesibilidad sincronizada -->
+    <header class="site-header">
+        <div class="accessibility-bar" role="region" aria-label="Controles de accesibilidad">
+            <div class="container accessibility-bar__inner">
+                <span class="accessibility-bar__label">Accesibilidad rápida:</span>
+                <div class="accessibility-bar__controls">
+                    <div class="btn-group" role="group" aria-label="Tamaño de texto">
+                        <button type="button" class="btn-a11y" data-font-size="normal" aria-pressed="true">A
+                            Normal</button>
+                        <button type="button" class="btn-a11y" data-font-size="large" aria-pressed="false">A+
+                            Grande</button>
+                        <button type="button" class="btn-a11y" data-font-size="xlarge" aria-pressed="false">A++ Muy
+                            grande</button>
+                    </div>
+                    <button type="button" class="btn-a11y btn-a11y--contrast" id="toggle-contrast" aria-pressed="false">
+                        Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container site-header__main">
+            <a href="index.html" class="brand-logo" aria-label="Marketplace Conecta - Inicio">
+                <span class="brand-logo__icon" aria-hidden="true">MC</span>
+                <span class="brand-logo__text">Marketplace <strong>Conecta</strong></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="main-nav__list">
+                    <li><a href="index.html" class="main-nav__link" aria-current="page">Compra rápida</a></li>
+                    <li><a href="accesible.html" class="main-nav__link">Compra accesible</a></li>
+                    <li><a href="vendedores.html" class="main-nav__link">Vender</a></li>
+                    <li><a href="#perfil-panel" class="main-nav__link" id="nav-profile-btn" aria-expanded="false"
+                            aria-controls="perfil-panel">Mi perfil</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Panel desplegable de Mi Perfil (Principio 1: Revelación y Control de Privacidad) -->
+        <div id="perfil-panel" class="profile-drawer" hidden>
+            <div class="container profile-drawer__inner">
+                <div class="profile-drawer__info">
+                    <h2 class="profile-drawer__title">Perfil Express: Profesional Activo</h2>
+                    <p class="profile-drawer__meta">Moneda local: <strong>Soles peruanos (S/)</strong> · Zona de
+                        entrega: <strong>Lima Metropolitana (Express 24h)</strong></p>
+                </div>
+                <div class="profile-drawer__actions">
+                    <span class="badge badge--neutral" id="profile-stats">Favoritos: 0 | Pedidos: 1</span>
+                    <button type="button" class="btn btn--outline-light btn--sm" id="btn-reset-request">Restablecer
+                        datos locales</button>
+                    <div id="reset-confirm-box" class="confirm-inline" hidden>
+                        <span>¿Borrar carrito, favoritos y pedidos guardados?</span>
+                        <button type="button" class="btn btn--danger btn--sm" id="btn-reset-confirm">Sí, borrar
+                            todo</button>
+                        <button type="button" class="btn btn--outline-light btn--sm"
+                            id="btn-reset-cancel">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container main-layout">
+        <!-- Región de notificaciones accesibles (Principio 4: Visibilidad del estado) -->
+        <div id="live-status" class="live-banner" role="status" aria-live="polite"></div>
+
+        <!-- 1. Saludo y Buscador Principal Destacado -->
+        <section class="hero-search" aria-labelledby="hero-heading">
+            <div class="hero-search__header">
+                <div>
+                    <h1 id="hero-heading" class="hero-search__title">¡Hola! Encuentra lo que necesitas sin perder tiempo
+                    </h1>
+                    <p class="hero-search__subtitle">Filtra, compara características clave lado a lado y completa tu
+                        pedido en un solo lugar.</p>
+                </div>
+                <button type="button" class="btn btn--ghost btn--sm" id="toggle-glossary" aria-expanded="false"
+                    aria-controls="glossary-box">
+                    Glosario rápido
+                </button>
+            </div>
+
+            <!-- Glosario bajo demanda (Principio 1 y 6) -->
+            <div id="glossary-box" class="glossary-panel" hidden>
+                <h2 class="glossary-panel__title">Términos rápidos de compra</h2>
+                <dl class="glossary-panel__list">
+                    <div>
+                        <dt>Envío Express 24h:</dt>
+                        <dd>Entrega garantizada al día siguiente hábil en Lima Metropolitana.</dd>
+                    </div>
+                    <div>
+                        <dt>Garantía Oficial:</dt>
+                        <dd>Cobertura directa del fabricante o tienda verificada ante fallas de fábrica.</dd>
+                    </div>
+                    <div>
+                        <dt>Sugerido por IA (Simulación local):</dt>
+                        <dd>Recomendación calculada en tu navegador según tus filtros y tiempo de entrega, sin envío de
+                            datos externos.</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <form id="search-filter-form" class="search-card" novalidate>
+                <div class="search-card__main">
+                    <div class="form-group form-group--grow">
+                        <label for="search-input" class="form-label">¿Qué producto buscas hoy?</label>
+                        <input type="search" id="search-input" class="form-control"
+                            placeholder="Ej. Laptop, audífonos, silla ergonómica, cafetera..." autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--lg search-card__submit">Buscar</button>
+                </div>
+
+                <div class="search-card__filters">
+                    <div class="form-group">
+                        <label for="filter-category" class="form-label">Categoría</label>
+                        <select id="filter-category" class="form-control">
+                            <option value="todas">Todas las categorías</option>
+                            <option value="tecnologia">Tecnología y Cómputo</option>
+                            <option value="oficina">Oficina y Ergonomía</option>
+                            <option value="audio">Audio y Reuniones</option>
+                            <option value="hogar">Café y Hogar Express</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filter-price" class="form-label">Presupuesto máximo (S/)</label>
+                        <input type="number" id="filter-price" class="form-control" min="20" max="10000" step="10"
+                            placeholder="Sin límite (Ej. 1500)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filter-rating" class="form-label">Valoración mínima</label>
+                        <select id="filter-rating" class="form-control">
+                            <option value="0">Todas las valoraciones</option>
+                            <option value="4.8">4.8 ★ o más (Top)</option>
+                            <option value="4.5">4.5 ★ o más</option>
+                            <option value="4.0">4.0 ★ o más</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sort-products" class="form-label">Ordenar por</label>
+                        <select id="sort-products" class="form-control">
+                            <option value="relevancia">Relevancia rápida</option>
+                            <option value="precio-asc">Precio: menor a mayor</option>
+                            <option value="precio-desc">Precio: mayor a menor</option>
+                            <option value="rating-desc">Mejor valoración</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group--checkbox">
+                        <input type="checkbox" id="filter-favorites-only" class="form-checkbox">
+                        <label for="filter-favorites-only" class="form-label form-label--inline">Solo favoritos</label>
+                    </div>
+                </div>
+                <p id="filter-validation-msg" class="validation-msg" role="alert" hidden></p>
+            </form>
+        </section>
+
+        <!-- 2. Categorías principales con iconos -->
+        <section class="categories-section" aria-labelledby="categories-heading">
+            <div class="section-header">
+                <h2 id="categories-heading" class="section-title">Categorías principales</h2>
+                <button type="button" class="btn btn--link" id="clear-filters-btn">Ver todo el catálogo</button>
+            </div>
+            <div class="categories-grid" role="group" aria-label="Acceso rápido por categoría">
+                <button type="button" class="category-pill is-active" data-category-btn="todas" aria-pressed="true">
+                    <span class="category-pill__icon" aria-hidden="true">⚡</span>
+                    <span class="category-pill__name">Todo Express</span>
+                </button>
+                <button type="button" class="category-pill" data-category-btn="tecnologia" aria-pressed="false">
+                    <span class="category-pill__icon" aria-hidden="true">💻</span>
+                    <span class="category-pill__name">Tecnología</span>
+                </button>
+                <button type="button" class="category-pill" data-category-btn="oficina" aria-pressed="false">
+                    <span class="category-pill__icon" aria-hidden="true">🪑</span>
+                    <span class="category-pill__name">Oficina</span>
+                </button>
+                <button type="button" class="category-pill" data-category-btn="audio" aria-pressed="false">
+                    <span class="category-pill__icon" aria-hidden="true">🎧</span>
+                    <span class="category-pill__name">Audio</span>
+                </button>
+                <button type="button" class="category-pill" data-category-btn="hogar" aria-pressed="false">
+                    <span class="category-pill__icon" aria-hidden="true">☕</span>
+                    <span class="category-pill__name">Café y Hogar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Layout principal en columnas en escritorio: Catálogo + Comparación + IA a la izquierda, Carrito + Pedidos a la derecha -->
+        <div class="workspace-grid">
+            <div class="workspace-grid__primary">
+                <!-- 3. Productos recomendados -->
+                <section class="products-section" aria-labelledby="products-heading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="products-heading" class="section-title">Productos recomendados</h2>
+                            <p class="section-subtitle" id="results-counter">Mostrando 6 productos listos para envío
+                                rápido</p>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="products-grid">
+                        <!-- Renderizado dinámico desde js/app.js -->
+                    </div>
+                </section>
+
+                <!-- 4. Comparación de productos lado a lado -->
+                <section class="compare-section card-surface" aria-labelledby="compare-heading">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="compare-heading" class="section-title">Comparación rápida de alternativas</h2>
+                            <p class="section-subtitle">Compara características, garantía, disponibilidad y precio
+                                contra el promedio de la categoría.</p>
+                        </div>
+                        <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-compare">Restaurar selección
+                            base</button>
+                    </div>
+
+                    <div class="compare-selectors">
+                        <div class="form-group">
+                            <label for="compare-slot-1" class="form-label">Alternativa A</label>
+                            <select id="compare-slot-1" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="compare-slot-2" class="form-label">Alternativa B</label>
+                            <select id="compare-slot-2" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="compare-slot-3" class="form-label">Alternativa C</label>
+                            <select id="compare-slot-3" class="form-control"></select>
+                        </div>
+                    </div>
+                    <p id="compare-warning" class="validation-msg" role="alert" hidden></p>
+
+                    <div class="table-responsive">
+                        <table class="compare-table" aria-describedby="compare-heading">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Criterio</th>
+                                    <th scope="col" id="th-comp-1">Alternativa A</th>
+                                    <th scope="col" id="th-comp-2">Alternativa B</th>
+                                    <th scope="col" id="th-comp-3">Alternativa C</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compare-tbody">
+                                <!-- Renderizado dinámico desde js/app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. Recomendaciones personalizadas con etiqueta "Sugerido por IA" -->
+                <section class="ai-section card-surface" aria-labelledby="ai-heading">
+                    <div class="section-header">
+                        <div>
+                            <span class="ai-badge">Sugerido por IA · Simulación local</span>
+                            <h2 id="ai-heading" class="section-title">Selección inteligente para ahorrar tiempo</h2>
+                            <p class="section-subtitle">Sugerencias calculadas localmente según disponibilidad inmediata
+                                y valoración. Tú decides si aceptarlas o descartarlas.</p>
+                        </div>
+                        <button type="button" class="btn btn--ghost btn--sm" id="btn-restore-ai" hidden>Restaurar
+                            descartadas</button>
+                    </div>
+
+                    <div id="ai-cards-container" class="ai-grid">
+                        <!-- Renderizado dinámico desde js/app.js -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Columna lateral fija/prioritaria en escritorio: Carrito Express y Seguimiento -->
+            <aside class="workspace-grid__sidebar" aria-label="Resumen de compra y seguimiento">
+                <!-- 6. Panel de carrito -->
+                <section class="cart-panel card-surface" aria-labelledby="cart-heading">
+                    <div class="section-header">
+                        <h2 id="cart-heading" class="section-title">Tu carrito rápido</h2>
+                        <span class="badge badge--navy" id="cart-count-badge">0 ítems</span>
+                    </div>
+
+                    <div id="cart-items-container" class="cart-items">
+                        <!-- Renderizado dinámico desde js/app.js -->
+                    </div>
+
+                    <div class="cart-shipping">
+                        <label for="shipping-method" class="form-label">Modalidad de entrega</label>
+                        <select id="shipping-method" class="form-control">
+                            <option value="express">Envío Express 24h (S/ 15.00)</option>
+                            <option value="programado">Envío Programado 48h (S/ 8.00)</option>
+                            <option value="recojo">Recojo en punto seguro (Gratis)</option>
+                        </select>
+                    </div>
+
+                    <dl class="cart-totals">
+                        <div class="cart-totals__row">
+                            <dt>Subtotal productos:</dt>
+                            <dd id="cart-subtotal">S/ 0.00</dd>
+                        </div>
+                        <div class="cart-totals__row">
+                            <dt>Costo de envío:</dt>
+                            <dd id="cart-shipping-cost">S/ 0.00</dd>
+                        </div>
+                        <div class="cart-totals__row cart-totals__row--total">
+                            <dt>Total a pagar:</dt>
+                            <dd id="cart-total">S/ 0.00</dd>
+                        </div>
+                    </dl>
+
+                    <form id="checkout-form" class="checkout-form" novalidate>
+                        <div class="form-group">
+                            <label for="checkout-address" class="form-label">Dirección o punto de entrega</label>
+                            <input type="text" id="checkout-address" class="form-control"
+                                value="Av. Primavera 2390, Santiago de Surco" required>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full btn--lg" id="btn-confirm-purchase">
+                            Confirmar compra
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de estado explícito tras confirmar compra -->
+                    <div id="purchase-feedback" class="purchase-feedback" role="status" aria-live="polite" hidden></div>
+                </section>
+
+                <!-- 7. Seguimiento de pedidos -->
+                <section class="orders-panel card-surface" aria-labelledby="orders-heading">
+                    <div class="section-header">
+                        <h2 id="orders-heading" class="section-title">Seguimiento de pedidos</h2>
+                        <span class="badge badge--neutral" id="orders-count-badge">1 activo</span>
+                    </div>
+                    <div id="orders-list" class="orders-list">
+                        <!-- Renderizado dinámico desde js/app.js -->
+                    </div>
+                </section>
+
+                <!-- Continuidad entre interfaces del ecosistema Marketplace Conecta -->
+                <nav class="flow-continuity card-surface"
+                    aria-label="Explorar otras experiencias de Marketplace Conecta">
+                    <h2 class="flow-continuity__title">Otras vistas del ecosistema</h2>
+                    <p class="flow-continuity__text">Explora las interfaces adaptadas a cada perfil de usuario:</p>
+                    <div class="flow-continuity__links">
+                        <a href="accesible.html" class="btn btn--secondary btn--full">Ir a Compra accesible &rarr;</a>
+                        <a href="vendedores.html" class="btn btn--ghost btn--full">Ir a Panel de vendedores &rarr;</a>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p><strong>Marketplace Conecta</strong> · Plataforma de comercio electrónico centrada en las personas.</p>
+            <p class="site-footer__note">Nota de transparencia: Los productos, precios y recomendaciones de IA son
+                simulaciones locales con fines demostrativos. Tus datos permanecen únicamente en este navegador.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
